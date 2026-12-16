@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<!--
+  robot_dock.urdf : the docking robot (differential drive, front docking plate with the female port, RPLidar A1).
+  base_link = the middle of the wheel axle, on the axle height (x forward, y left, z up). This is the frame /odom and the docking
+  maths use: odom -> base_link comes from motor_controller, base_link -> laser and the rest come from this file (robot_state_publisher).
+  All joints are fixed (nothing here needs /joint_states).
+
+  KEEP IN STEP WITH robot_dock/codes/v_best.py (the launch file warns if they differ):
+     laser joint        = LIDAR_X_IN_BASE 0.070, LIDAR_Y_IN_BASE 0.0, LIDAR_YAW_IN_BASE 0.0
+     wheel y            = +-WHEELBASE / 2 = +-0.171
+     plate front face   = CHASSIS_LENGTH / 2 + PLATE_GAP + PLATE_THICKNESS = 0.3095
+     female port        = plate front - PORT_BEHIND_PLATE_FRONT = 0.1895
+  [MEASURE] marks the numbers that are guesses (heights); they do not change the docking, only the drawing.
+-->
+<robot name="robot_dock">
+
+  <material name="grey"><color rgba="0.55 0.55 0.58 1.0"/></material>
+  <material name="black"><color rgba="0.08 0.08 0.08 1.0"/></material>
+  <material name="blue"><color rgba="0.15 0.35 0.75 1.0"/></material>
+  <material name="red"><color rgba="0.85 0.15 0.15 1.0"/></material>
+
+  <link name="base_link"/>
+
+  <!-- chassis 0.415 x 0.31 m, axle at mid-length; box centre at the axle, 0.04 m above the axle line [MEASURE height] -->
+  <link name="chassis">
+    <visual>
+      <geometry><box size="0.415 0.31 0.08"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <geometry><box size="0.415 0.31 0.08"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="13.0"/>
+      <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.18" iyz="0" izz="0.25"/>
+    </inertial>
+  </link>
+  <joint name="base_to_chassis" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis"/>
+    <origin xyz="0 0 0.0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- drive wheels: 100 mm diameter, 32 mm wide, wheel centre to centre 0.342 m -->
+  <link name="left_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.032"/></geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+  <joint name="left_wheel_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 0.171 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="right_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.032"/></geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+  <joint name="right_wheel_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 -0.171 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- front docking plate: 0.202 m wide, 2 mm thick, rear face 0.10 m in front of the chassis (front edge 0.2075), front face at 0.3095 -->
+  <link name="front_plate">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.002 0.202 0.06"/></geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+  <joint name="plate_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_plate"/>
+    <origin xyz="0.3085 0 0.02" rpy="0 0 0"/>
+  </joint>
+
+  <!-- arm that carries the plate from the chassis front edge (0.2075) to the plate rear face (0.3075) -->
+  <link name="plate_arm">
+    <visual>
+      <geometry><box size="0.10 0.02 0.02"/></geometry>
+      <material name="grey"/>
+    </visual>
+  </link>
+  <joint name="plate_arm_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="plate_arm"/>
+    <origin xyz="0.2575 0 0.02" rpy="0 0 0"/>
+  </joint>
+
+  <!-- female port: the point that must stop 0.50 m from the V apex (plate front - 0.12 = 0.1895 m ahead of the axle) -->
+  <link name="female_port">
+    <visual>
+      <geometry><sphere radius="0.015"/></geometry>
+      <material name="red"/>
+    </visual>
+  </link>
+  <joint name="port_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="female_port"/>
+    <origin xyz="0.1895 0 0.02" rpy="0 0 0"/>
+  </joint>
+
+  <!-- RPLidar A1: 70 mm IN FRONT of the axle, on the top plate; the 0-degree ray points to the robot front [MEASURE height z] -->
+  <link name="laser">
+    <visual>
+      <geometry><cylinder radius="0.035" length="0.04"/></geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="0.070 0.0 0.12" rpy="0 0 0"/>
+  </joint>
+
+</robot>

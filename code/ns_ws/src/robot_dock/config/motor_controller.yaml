@@ -1,0 +1,44 @@
+# motor_controller.yaml : ROS 2 parameters of YOUR motor_controller node (node name: motor_controller_node).
+# Change them here, or live:  ros2 param set /motor_controller_node wheelbase 0.342
+
+motor_controller_node:
+  ros__parameters:
+    wheelbase: 0.342   # m, effective track width
+    wheel_radius: 0.05   # m
+    kp_rpm_l: 0.3
+    ki_rpm_l: 0.8
+    ff_slope_l: 0.31
+    ff_slope_l_rev: 0.31
+    ff_offset_l: 5.0   # duty % to start turning
+    kp_rpm_r: 0.3
+    ki_rpm_r: 0.8
+    ff_slope_r: 0.34
+    ff_slope_r_rev: 0.415
+    ff_offset_r: 5.0
+    i_limit_duty: 25.0   # max duty % the I term may add
+    pwm_freq: 350
+    max_duty: 100.0
+    min_duty_running: 15.0
+    max_wheel_rpm: 150.0   # keep below the no-load ~165-175
+    accel_rpm_per_s: 150.0   # about what the motors can really do
+    decel_rpm_per_s: 350.0
+    brake_kp: 1.2   # brake duty % per RPM the wheel is too fast
+    brake_max_duty: 60.0   # cap on the proportional brake (<100 = no skid)
+    brake_deadband_rpm: 5.0   # overspeed tolerated before braking
+    trim_l_fwd: 1.0
+    trim_r_fwd: 1.0
+    trim_l_rev: 1.0
+    trim_r_rev: 1.0
+    cmd_vel_timeout: 1.0
+    feedback_timeout: 0.3
+    reverse_wait_rpm: 20.0   # flip direction only below this RPM
+    reverse_wait_max: 1.0   # ...but never wait longer than this (s)
+    use_active_braking: true
+    encoder_source: 'gpio'
+    ppr_l: 376.42
+    ppr_r: 375.91
+    publish_odom: true
+    odom_frame: 'odom'
+    base_frame: 'base_link'
+    left_joint: 'left_wheel_joint'
+    right_joint: 'right_wheel_joint'

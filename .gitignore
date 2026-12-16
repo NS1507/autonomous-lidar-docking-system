@@ -1,0 +1,17 @@
+# ROS 2 / colcon build output
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Docking run logs written by v_nav on the robot (~/dock_logs)
+dock_logs/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

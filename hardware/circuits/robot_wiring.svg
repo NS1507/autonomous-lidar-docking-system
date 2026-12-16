@@ -1,0 +1,81 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 730' width='1000' height='730'>
+<rect width='100%%' height='100%%' fill='white'/>
+<text x='500' y='28' font-size='18' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>Robot signal wiring (Raspberry Pi 4B GPIO, BCM numbering)</text>
+<rect x='40' y='140' width='220' height='440' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='150' y='160' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>Raspberry Pi 4B (4 GB)</text>
+<text x='150' y='178' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>Ubuntu 22.04, ROS 2 Humble</text>
+<text x='250' y='224' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>GPIO17 (pin 11)</text>
+<polyline points='260,220 420,220' fill='none' stroke='#1565c0' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='250' y='259' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>GPIO27 (pin 13)</text>
+<polyline points='260,255 420,255' fill='none' stroke='#1565c0' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='250' y='294' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>GPIO12 (pin 32)</text>
+<polyline points='260,290 420,290' fill='none' stroke='#1565c0' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='250' y='329' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>GPIO21 (pin 40)</text>
+<polyline points='260,325 420,325' fill='none' stroke='#1565c0' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='250' y='364' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>GPIO20 (pin 38)</text>
+<polyline points='260,360 420,360' fill='none' stroke='#1565c0' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='250' y='399' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>GPIO19 (pin 35)</text>
+<polyline points='260,395 420,395' fill='none' stroke='#1565c0' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='250' y='434' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>GPIO23 (pin 16)</text>
+<polyline points='260,430 720,430' fill='none' stroke='#1565c0' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='250' y='469' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>GPIO24 (pin 18)</text>
+<polyline points='260,465 720,465' fill='none' stroke='#1565c0' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='250' y='504' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>GPIO6 (pin 31)</text>
+<polyline points='260,500 720,500' fill='none' stroke='#1565c0' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='250' y='539' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>GPIO26 (pin 37)</text>
+<polyline points='260,535 720,535' fill='none' stroke='#1565c0' stroke-width='2.5' stroke-linejoin='round'/>
+<rect x='420' y='140' width='170' height='270' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='505' y='160' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>Motor driver</text>
+<text x='505' y='178' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>custom L298N board</text>
+<text x='428' y='224' font-size='11' font-weight='normal' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>L DIR1</text>
+<text x='428' y='259' font-size='11' font-weight='normal' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>L DIR2</text>
+<text x='428' y='294' font-size='11' font-weight='normal' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>L PWM</text>
+<text x='428' y='329' font-size='11' font-weight='normal' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>R DIR1</text>
+<text x='428' y='364' font-size='11' font-weight='normal' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>R DIR2</text>
+<text x='428' y='399' font-size='11' font-weight='normal' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>R PWM</text>
+<rect x='720' y='150' width='220' height='105' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='830' y='170' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>Left DC motor</text>
+<text x='830' y='188' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>wheel 100 mm dia x 32 mm</text>
+<text x='830' y='203' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>max ~150 rpm used</text>
+<rect x='720' y='270' width='220' height='105' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='830' y='290' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>Right DC motor</text>
+<text x='830' y='308' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>wheel 100 mm dia x 32 mm</text>
+<text x='830' y='323' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>max ~150 rpm used</text>
+<polyline points='590,180 720,180' fill='none' stroke='#c62828' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='590,220 720,220' fill='none' stroke='#222222' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='590,300 720,300' fill='none' stroke='#c62828' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='590,340 720,340' fill='none' stroke='#222222' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='655' y='172' font-size='10' font-weight='normal' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>M+</text>
+<text x='655' y='236' font-size='10' font-weight='normal' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>M-</text>
+<text x='655' y='292' font-size='10' font-weight='normal' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>M+</text>
+<text x='655' y='356' font-size='10' font-weight='normal' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>M-</text>
+<rect x='720' y='410' width='220' height='75' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='830' y='430' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>Left hall encoder</text>
+<text x='830' y='448' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>376.42 counts / wheel rev</text>
+<rect x='720' y='490' width='220' height='75' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='830' y='510' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>Right hall encoder</text>
+<text x='830' y='528' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>375.91 counts / wheel rev</text>
+<text x='700' y='424' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>A</text>
+<text x='700' y='459' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>B</text>
+<text x='700' y='494' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>A</text>
+<text x='700' y='529' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>B</text>
+<rect x='420' y='45' width='170' height='55' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='505' y='65' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>12 V LiFePO4 battery</text>
+<polyline points='505,100 505,140' fill='none' stroke='#c62828' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='515' y='120' font-size='11' font-weight='normal' text-anchor='start' fill='#c62828' font-family='Helvetica,Arial,sans-serif'>12 V</text>
+<rect x='720' y='45' width='220' height='55' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='830' y='65' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>Front plate: female port</text>
+<text x='830' y='85' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>2 x (+), 2 x (-) pins</text>
+<polyline points='590,72 720,72' fill='none' stroke='#c62828' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='655' y='64' font-size='11' font-weight='normal' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>direct</text>
+<rect x='40' y='640' width='220' height='70' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='150' y='660' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>RPLidar A1M8</text>
+<text x='150' y='678' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>USB, /dev/ttyUSB0, 115200 baud</text>
+<text x='150' y='693' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>sllidar_ros2 driver</text>
+<polyline points='150,580 150,640' fill='none' stroke='#222222' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='160' y='618' font-size='11' font-weight='normal' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>USB</text>
+<text x='300' y='625' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>Pi GPIO is 3.3 V only: a 5 V hall encoder needs a level shifter or divider on A and B.</text>
+<text x='300' y='643' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>Encoders: internal pull-ups on; counts both edges of channel A, direction comes from /cmd_vel.</text>
+<text x='300' y='661' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>Red = battery / motor power, blue = GPIO signal, black = 0 V.</text>
+<text x='300' y='679' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>Pi power supply and the driver's logic supply are not shown (not in the code or notes).</text>
+</svg>

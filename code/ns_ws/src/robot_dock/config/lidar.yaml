@@ -1,0 +1,11 @@
+# lidar.yaml : sllidar_ros2 driver parameters for the RPLidar A1 (node name: sllidar_node). The serial port can be overridden with
+# the launch argument serial_port:=/dev/ttyUSB1.
+sllidar_node:
+  ros__parameters:
+    channel_type: serial
+    serial_port: /dev/ttyUSB0
+    serial_baudrate: 115200
+    frame_id: laser
+    inverted: false
+    angle_compensate: true
+    scan_mode: Sensitivity     # as printed by the driver at start-up (8 kHz, 10 Hz)

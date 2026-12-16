@@ -1,0 +1,164 @@
+# dock_params.yaml : overrides for the constants at the top of robot_dock/codes/v_best.py (docking + V detection).
+# Key = the constant's name. The values below are the current defaults; change one here instead of editing the code.
+# Loaded by v_best and v_nav through the launch parameter 'config_file'. A wrong name or type stops the node with a message.
+# Derived values (PLATE_FRONT_X_IN_BASE, PORT_X_IN_BASE, V_OPENING, STANDOFF_LIDAR_TO_APEX, MIN_ANGULAR_CMD) are recomputed.
+# Distances in m, angles in deg unless the name says RAD / rad, speeds in m/s and rad/s.
+
+
+# ---- A. ROS topic names (used by v_nav.py) ---------------------------
+SCAN_TOPIC: "/scan"  # sensor_msgs/LaserScan from the RPLidar
+ODOM_TOPIC: "/odom"  # nav_msgs/Odometry (must be CONTINUOUS: wheel/EKF odom, NOT amcl pose)
+CMD_VEL_TOPIC: "/cmd_vel"  # geometry_msgs/Twist -> your motor controller
+START_TOPIC: "/dock/start"  # std_msgs/Bool : publish True to start docking
+STATUS_TOPIC: "/dock/status"  # std_msgs/String : human readable state
+DOCKED_TOPIC: "/dock/docked"  # std_msgs/Bool : True when seated on the dock
+CONTACT_TOPIC: ""  # optional std_msgs/Bool from the dock MCU ("" = not used)
+CONTROL_RATE_HZ: 20.0  # control loop frequency
+AUTO_START: true  # True = docking starts by itself (v_nav waits start_delay_s after /scan and /odom arrive)
+
+# ---- B. Robot geometry (metres) ---------------------------------------------
+WHEELBASE: 0.342  # wheel centre to wheel centre
+LIDAR_X_IN_BASE: 0.07  # [MEASURE] lidar is 70 mm IN FRONT of the wheel axle (negative = behind)
+LIDAR_Y_IN_BASE: 0.0  # [MEASURE] lateral lidar offset (left positive)
+LIDAR_YAW_IN_BASE: 0.0  # [MEASURE] rad. Angle of the lidar's 0-degree ray relative to robot front (0 = lidar now faces forward).
+CHASSIS_LENGTH: 0.415  # chassis length; its front edge is CHASSIS_LENGTH/2 ahead of the axle
+PLATE_GAP: 0.1  # [MEASURE] chassis front edge -> the plate's attached (rear) face: 10 cm
+PLATE_THICKNESS: 0.002  # [MEASURE] plate thickness: 2 mm
+PLATE_WIDTH: 0.202  # plate width
+PORT_BEHIND_PLATE_FRONT: 0.12  # [MEASURE] the female port sits this far BEHIND the front face of the plate (towards the robot). If your port is
+SELF_FILTER_ENABLED: true  # drop lidar returns that come from the robot's own plate
+SELF_FILTER_MARGIN: 0.03  # m  grow the plate box by this much before dropping points
+
+# ---- C. Dock geometry (metres / degrees) ------------------------------------
+V_INCLUDED_ANGLE_DEG: 120.0  # [MEASURE] angle between the two wings of the V (your dock: 120 deg)
+V_ANGLE_TOL_DEG: 20.0  # accept V if measured angle is within this of the above (your 90-deg check used +-20)
+V_WING_LENGTH: 0.26  # [MEASURE] physical wing length: 260 mm
+V_WING_MIN_VISIBLE: 0.12  # a wing must show at least this much length in the scan
+V_WING_MAX_VISIBLE: 0.34  # ...and not more than this (rejects long walls)
+V_MIN_RANGE: 0.05  # ignore returns closer than this
+V_MAX_RANGE: 12.0  # no distance limit: uses everything the lidar returns (A1 max about 12 m)
+V_FOV_DEG: 360.0  # look all around (360 = no field-of-view limit, like your standalone v_best)
+CLUSTER_GAP: 0.07  # a jump bigger than this between neighbouring beams starts a new object (0.07 bridges 1-2 missing beams)
+MIN_CLUSTER_POINTS: 14  # smallest object that may be a V
+LINE_RMS_MAX: 0.02  # max point-to-line RMS error of each fitted wing (m)
+CORNER_TRIM_POINTS: 2  # points dropped on each side of the corner before line fitting
+
+# ---- C2. When the plate hides part of the V (lidar plane NOT above the plate top) --------------------
+PLATE_OCCLUSION_MODE: "auto"  # "auto": decide per scan (lidar sees its own plate -> occluded); "on" / "off" to force
+PLATE_HIT_THRESHOLD: 8  # beams on the own plate that mean "the plate is in the lidar plane"
+SHADOW_MARGIN: 0.01  # m  grow the plate's shadow by this much when judging what the lidar can see
+TPL_X_RANGE: [0.2, 12.0]  # m  search window for the apex, robot frame (x forward)
+TPL_Y_RANGE: [-0.5, 0.5]  # m  search window for the apex, robot frame (y left)
+TPL_GRID_STEP: 0.03  # m  coarse search step
+TPL_ANGLE_RANGE_DEG: 45.0  # deg the dock may be rotated this much from "facing me"
+TPL_ANGLE_STEP_DEG: 4.0  # deg coarse search step
+TPL_INLIER_DIST: 0.015  # m  a point supports the template if it is this close to a wing
+TPL_MIN_WING_INLIERS: 8  # each wing needs at least this many supporting points. STRICT on purpose: with 4-6 points
+TPL_CANDIDATES: 6  # how many distinct coarse candidates are refined and checked
+TPL_MIN_COVERAGE: 0.7  # share of the template wing that the lidar could see and that has a point
+TPL_FALLBACK_WHEN_CLEAR: false  # False: when the plate is NOT in the way only the fast corner method runs (about 1 ms). True would also run
+
+# ---- D. Where the robot must stop ------------------------------------------
+STANDOFF_ONLY: true  # True: align with the V, drive to the standoff and STOP there (no final push, nothing touches
+STANDOFF_PORT_TO_APEX: 0.5  # [YOUR REQUIREMENT] stop with the FEMALE PORT this far from the V apex (along the dock axis)
+STANDOFF_RANGE_TOL: 0.009  # m   accepted error of that distance = MiR X tolerance (MIR_X_TOL)
+STANDOFF_RANGE_TOL_ACCEPT: 0.05  # m   accepted when the error is too small to correct with the motor dead-band
+STAGE_LIDAR_TO_APEX: 0.9  # pre-dock "staging" distance [push mode only]
+RAIL_MOUTH_LIDAR_TO_APEX: 0.69  # [MEASURE] lidar-to-apex when the plate bearings are just at the MOUTH of the guide rails.
+STAGE_OCCLUDED: 0.9  # staging distance when the plate hides part of the V (keep >= RAIL_MOUTH_LIDAR_TO_APEX)
+OCCLUDED_RECHECK_MARGIN: 0.05  # if the V was measured from farther than STAGE_OCCLUDED + this, move closer and re-measure
+SEATED_LIDAR_TO_APEX: 0.5  # [MEASURE] lidar-to-apex distance when plug and socket are fully mated
+OVERDRIVE: 0.015  # push this much past "seated" to compress the floating-plug springs
+MAX_FINAL_TRAVEL: 0.6  # safety: refuse a final approach longer than this
+
+# ---- E. Motion limits and motor dead-band -----------------------------------
+MAX_LINEAR: 0.2  # m/s  hard cap on any command (= the motor dead-band floor: the slowest this robot moves reliably)
+MAX_ANGULAR: 1.2  # rad/s hard cap on any command (1.17 = slowest turn the dead-band allows)
+MIN_LINEAR_CMD: 0.2  # [MEASURE] smallest m/s that really moves the robot (your DC motors: ~0.2)
+FINAL_APPROACH_SPEED: 0.2  # m/s during the last straight push (never below MIN_LINEAR_CMD)
+
+# ---- F. Tolerances ------------------------------------------------------------
+MIR_X_TOL: 0.009  # m   along the dock axis (stand-off distance)
+MIR_Y_TOL: 0.017  # m   sideways
+MIR_YAW_TOL_DEG: 3.0  # deg heading
+FINE_TRIM_ATTEMPTS: 1  # after stopping: if the lidar check is outside the MiR tolerance, measure again and correct this many times
+LATERAL_TOL_FINAL: 0.017  # m   max sideways offset of the lidar from the dock axis = MiR Y tolerance (MIR_Y_TOL)
+HEADING_TOL_FINAL: 3.0  # deg max heading error = MiR yaw tolerance (MIR_YAW_TOL_DEG)
+LATERAL_TOL_ACCEPT: 0.03  # m   "good enough for the rails": the flared rails capture +/-7 cm at the mouth, so push
+HEADING_TOL_ACCEPT: 5.0  # deg ...anyway inside these when the error is too small to correct with these motors,
+ROT_TOL_DEG: 2.0  # deg a rotation is "done" when error is below this
+POSITION_TOL: 0.03  # m   a drive-to-point is "done" inside this distance
+REALIGN_MIN_DIST: 0.03  # m   if the staging point is closer than this, skip the drive
+MAX_ALIGN_ITERATIONS: 5  # re-measure / re-align attempts before giving up
+
+# ---- F2. Lidar-versus-encoder cross-check (printed in the final report) ----------------------------------
+CROSSCHECK_TOL_M: 0.03  # m   lidar and encoder disagree about the dock position by more than this -> WARNING
+CROSSCHECK_MOVE_FRAC: 0.08  # ...or the distance moved differs between encoders and lidar by more than this share (and CROSSCHECK_TOL_M)
+CROSSCHECK_TOL_DEG: 4.0  # deg ...or about the dock direction by more than this -> WARNING (one lidar V axis is good to ~1-2 deg)
+
+# ---- G. Rotation controller (pulse-and-settle, needed because of the motor dead-band) ----
+ROT_COARSE_DEG: 20.0  # above this error rotate continuously, below it use short pulses
+ROT_KP: 2.0  # P gain used while rotating continuously (rad/s per rad)
+ROT_PULSE_FRACTION: 0.6  # a pulse covers only this fraction of the error (avoids overshoot)
+ROT_PULSE_MIN_S: 0.05  # shortest pulse (one control tick)
+ROT_PULSE_MAX_S: 0.3  # longest pulse
+ROT_SETTLE_S: 0.35  # wait after each pulse so the robot stops before re-measuring yaw
+
+# ---- H. Straight-line driving -------------------------------------------------
+DRIVE_KP_DIST: 1.2  # P gain on distance while driving to the staging point
+DRIVE_MAX_SPEED: 0.2  # m/s while driving to the staging point
+DRIVE_HEADING_KP: 1.5  # steering gain while driving to the staging point
+DRIVE_HEADING_DEADBAND_DEG: 4.0  # do not steer for errors smaller than this (dead-band would only jerk)
+DRIVE_MAX_STEER: 0.5  # rad/s steering cap while driving
+BRAKE_LEAD_ALIGN: 0.02  # stop commanding this early (m): the robot coasts about this far
+BRAKE_LEAD_FINAL: 0.015  # same, for the final push
+FINAL_HEADING_HOLD: true  # keep the robot parallel to the dock axis during the final push
+FINAL_HEADING_KP: 1.0  # rad/s per rad
+FINAL_HEADING_DEADBAND_DEG: 2.5  # "strictly linear": only steer if the heading drifts more than this
+FINAL_MAX_STEER: 0.4  # rad/s steering cap during the final push
+FINAL_MAX_LATERAL_DRIFT: 0.05  # m   abort the push if the robot drifts sideways more than this
+FINAL_TIMEOUT_FACTOR: 3.0  # abort if the push takes longer than factor * (distance / speed) + 2 s
+
+# ---- I. Measuring the V (robot must be standing still) ------------------------
+SCAN_ONCE_THEN_ODOM: true  # True: stand still, take ACQUIRE_FRAMES scans ONCE, fix the V in the odom frame, then drive there with
+START_MAX_LIDAR_TO_APEX: 1.0  # m   the robot must start within this lidar-to-apex distance of the V (checked on the first measurement)
+FAR_APPROACH: true  # farther than START_MAX_LIDAR_TO_APEX: first drive to the docking region, measure the V again from there, then dock
+FAR_MAX_LIDAR_TO_APEX: 6.0  # m   beyond this the robot refuses (the V axis is too uncertain / probably the wrong object)
+START_MIN_MARGIN: 0.05  # m   ...and not closer than the stand-off point minus this (the robot cannot reverse)
+ALIGN_REGION_NOTE: "docking region = on the dock axis, facing the V, between the stand-off point and START_MAX_LIDAR_TO_APEX"
+WRONG_WAY_DEG: 15.0  # watchdog: while turning, an error that grows by this much beyond its best value = wrong rotation direction
+WRONG_WAY_M: 0.08  # watchdog: while driving, a distance that grows by this much beyond its best value = driving away
+LIVE_FUSION: true  # while driving on odometry, every fresh scan that shows the V corrects the stored dock pose (see _fuse_live)
+FUSE_GAIN_STILL: 0.5  # share of the lidar-vs-odometry difference that is applied when the robot is (almost) still
+FUSE_GAIN_MOVING: 0.15  # ...while driving straight (scan and odom are not perfectly in step, so trust the lidar less)
+FUSE_MAX_ANGULAR: 0.15  # rad/s  no fusing while the robot turns faster than this (scan would be smeared)
+FUSE_GATE_M: 0.06  # m   a lidar V further than this from the odom prediction is treated as a wrong detection and ignored
+FUSE_FAIL_M: 0.25  # m   a disagreement this big (a 12 % wheel-scale error gives about 0.15 m) is not drift, it is a wrong frame
+FUSE_FAIL_DEG: 25.0  # deg ...same for the dock direction
+FUSE_MAX_REJECTS: 8  # this many scans IN A ROW that disagree with odometry: stop (lidar mount yaw / motor direction wrong)
+FUSE_GATE_DEG: 8.0  # deg ...same for the dock direction
+ACQUIRE_FRAMES: 30  # valid V detections fused into one measurement (30 scans = about 3 s at 10 Hz)
+ACQUIRE_SETTLE_S: 0.6  # robot must be still for this long before measuring
+ACQUIRE_TIMEOUT_S: 10.0  # no V found for this long -> search / fail
+STILL_LINEAR: 0.02  # m/s   odom speed below this counts as "still"
+STILL_ANGULAR: 0.03  # rad/s
+MAX_FRAME_SPREAD: 0.03  # m   fused detections must agree within this (apex x, y std)
+
+# ---- J. Search when the V is not visible ---------------------------------------
+SEARCH_ENABLED: true
+
+# ---- K. Real-robot test aids (used by v_nav.py) --------------------------
+DRY_RUN: false  # True: measure the V, print the plan (errors, stage point, push distance) and STOP.
+STEP_MODE: false  # True: pause before every motion phase until you publish True on STEP_TOPIC
+STEP_TOPIC: "/dock/step"
+ESTOP_TOPIC: "/dock/estop"  # std_msgs/Bool: True = stop immediately and abort the run
+SENSOR_TIMEOUT_S: 0.5  # abort if /odom is older than this while docking
+ROT_TIMEOUT_S: 8.0  # a single rotation phase may take at most this long (then re-measure)
+LOG_DIR: "~/dock_logs"  # a CSV log of every run is written here ("" = no log)
+
+# ---- L. After seating -----------------------------------------------------------
+SEATED_DWELL_S: 1.0  # hold still this long, then publish docked = True
+TIMEOUT_TOTAL_S: 120.0  # whole docking attempt limit
+
+# -----------------------------------------------------------------------------
+PC_WING_TOL: 0.1  # m  wing length accepted: V_WING_LENGTH +- this

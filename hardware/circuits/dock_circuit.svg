@@ -1,0 +1,108 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700' width='1000' height='700'>
+<rect width='100%%' height='100%%' fill='white'/>
+<text x='500' y='28' font-size='18' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>Dock charging circuit (STM32 Blue Pill + 5 V relay + ADC divider)</text>
+<rect x='30' y='70' width='180' height='110' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='120' y='90' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>LFP charger</text>
+<text x='120' y='108' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>NEV-150WP-LX-12</text>
+<text x='120' y='123' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>14.6 V max / 5 A max</text>
+<text x='120' y='138' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>DC out -> IEC male lead</text>
+<text x='235' y='92' font-size='11' font-weight='normal' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>DC +</text>
+<text x='192' y='154' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>DC -</text>
+<polyline points='210,100 560,100' fill='none' stroke='#c62828' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='210,150 240,150 240,168' fill='none' stroke='#222222' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='240,168 240,176' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='226,176 254,176' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='231,181 249,181' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='236,186 244,186' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='265' cy='100' r='4' fill='#c62828'/>
+<polyline points='265,100 265,260 300,260' fill='none' stroke='#c62828' stroke-width='2.5' stroke-linejoin='round'/>
+<rect x='300' y='230' width='150' height='100' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='375' y='250' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>LM2596 buck</text>
+<text x='375' y='268' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>set to 5 V</text>
+<text x='375' y='283' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>powers Blue Pill + relay</text>
+<text x='308' y='264' font-size='11' font-weight='normal' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>IN+</text>
+<text x='308' y='304' font-size='11' font-weight='normal' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>IN-</text>
+<text x='442' y='264' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>OUT+</text>
+<text x='442' y='304' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>OUT-</text>
+<polyline points='300,300 285,300 285,322' fill='none' stroke='#222222' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='285,322 285,330' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='271,330 299,330' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='276,335 294,335' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='281,340 289,340' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='450,300 470,300 470,322' fill='none' stroke='#222222' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='470,322 470,330' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='456,330 484,330' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='461,335 479,335' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='466,340 474,340' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='450,260 590,260 590,200' fill='none' stroke='#2e7d32' stroke-width='2.5' stroke-linejoin='round'/>
+<circle cx='520' cy='260' r='4' fill='#2e7d32'/>
+<polyline points='520,260 520,360 350,360 350,380' fill='none' stroke='#2e7d32' stroke-width='2.5' stroke-linejoin='round'/>
+<rect x='560' y='70' width='150' height='130' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='635' y='90' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>5 V relay module</text>
+<text x='635' y='108' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'></text>
+<text x='635' y='123' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>low-level trigger:</text>
+<text x='635' y='138' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>ON when IN is LOW</text>
+<text x='568' y='104' font-size='11' font-weight='normal' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>COM</text>
+<text x='702' y='104' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>NO</text>
+<text x='590' y='192' font-size='11' font-weight='normal' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>VCC</text>
+<text x='635' y='192' font-size='11' font-weight='normal' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>IN</text>
+<text x='680' y='192' font-size='11' font-weight='normal' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>GND</text>
+<polyline points='680,200 680,232' fill='none' stroke='#222222' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='680,232 680,240' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='666,240 694,240' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='671,245 689,245' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='676,250 684,250' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='710,100 840,100' fill='none' stroke='#c62828' stroke-width='2.5' stroke-linejoin='round'/>
+<rect x='840' y='70' width='130' height='110' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='905' y='90' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>Dock plug</text>
+<text x='905' y='108' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>male IEC</text>
+<text x='905' y='123' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>1 x (+), 1 x (-)</text>
+<text x='848' y='104' font-size='11' font-weight='normal' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>+</text>
+<text x='900' y='172' font-size='11' font-weight='normal' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>-</text>
+<polyline points='900,180 900,205' fill='none' stroke='#222222' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='900,205 900,213' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='886,213 914,213' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='891,218 909,218' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='896,223 904,223' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<rect x='300' y='380' width='200' height='170' rx='6' fill='#f5f5f5' stroke='#222222' stroke-width='2'/>
+<text x='400' y='400' font-size='13' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>STM32F103C8T6 (Blue Pill)</text>
+<text x='400' y='418' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>Arduino IDE + ST-Link V2</text>
+<text x='342' y='376' font-size='11' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>5V</text>
+<text x='492' y='464' font-size='10' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>GPIO out (open-drain)</text>
+<text x='492' y='494' font-size='10' font-weight='normal' text-anchor='end' fill='#222222' font-family='Helvetica,Arial,sans-serif'>ADC in</text>
+<polyline points='400,550 400,575' fill='none' stroke='#222222' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='400,575 400,583' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='386,583 414,583' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='391,588 409,588' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='396,593 404,593' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<text x='400' y='542' font-size='11' font-weight='normal' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>GND</text>
+<polyline points='635,200 635,460 500,460' fill='none' stroke='#1565c0' stroke-width='2.5' stroke-linejoin='round'/>
+<circle cx='780' cy='100' r='4' fill='#c62828'/>
+<polyline points='780,100 780,300' fill='none' stroke='#c62828' stroke-width='2.5' stroke-linejoin='round'/>
+<rect x='767' y='300' width='26' height='110' fill='white' stroke='#222222' stroke-width='2'/>
+<text x='802' y='359' font-size='12' font-weight='normal' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>R1 47 k</text>
+<polyline points='780,410 780,500' fill='none' stroke='#1565c0' stroke-width='2.5' stroke-linejoin='round'/>
+<circle cx='780' cy='490' r='4' fill='#1565c0'/>
+<polyline points='780,490 500,490' fill='none' stroke='#1565c0' stroke-width='2.5' stroke-linejoin='round'/>
+<rect x='767' y='500' width='26' height='100' fill='white' stroke='#222222' stroke-width='2'/>
+<text x='802' y='554' font-size='12' font-weight='normal' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>R2 10 k</text>
+<polyline points='780,600 780,625' fill='none' stroke='#222222' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='780,625 780,633' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='766,633 794,633' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='771,638 789,638' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<polyline points='776,643 784,643' fill='none' stroke='#222222' stroke-width='2' stroke-linejoin='round'/>
+<text x='30' y='400' font-size='11' font-weight='bold' text-anchor='start' fill='#222222' font-family='Helvetica,Arial,sans-serif'>HOW IT WORKS</text>
+<text x='30' y='418' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>1. Not plugged in: ADC sees 0 V, relay OFF.</text>
+<text x='30' y='436' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>2. Plug mates with the robot port (wired to the</text>
+<text x='30' y='454' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>   battery): battery voltage reaches the + pin</text>
+<text x='30' y='472' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>   and the divider; the ADC reads it.</text>
+<text x='30' y='490' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>3. Voltage in range: Blue Pill pulls IN low,</text>
+<text x='30' y='508' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>   relay closes, charger feeds the robot.</text>
+<text x='30' y='526' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'></text>
+<text x='30' y='544' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>V_adc = V_plug x 10/57</text>
+<text x='30' y='562' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>(14.6 V -> 2.56 V, 12 V -> 2.10 V: safe for 3.3 V ADC)</text>
+<text x='30' y='580' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>No fuse, no reverse-polarity diode fitted.</text>
+<text x='30' y='598' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>All ground symbols are one node = charger DC -.</text>
+<text x='30' y='616' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>Blue Pill pin numbers: see the firmware sketch.</text>
+<text x='30' y='690' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>Colours: red = charger +, green = 5 V, blue = signal, black = 0 V.</text>
+</svg>

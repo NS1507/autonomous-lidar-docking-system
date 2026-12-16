@@ -1,0 +1,33 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 520' width='900' height='520'>
+<rect width='100%%' height='100%%' fill='white'/>
+<text x='450' y='28' font-size='18' font-weight='bold' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>Docking geometry, top view (default stand-off 0.50 m, 120 deg V)</text>
+<rect x='24.75' y='116.5' width='290.5' height='217' fill='#eeeeee' stroke='#222222' stroke-width='2'/>
+<rect x='135' y='94.1' width='70' height='22.4' fill='#333' />
+<rect x='135' y='333.5' width='70' height='22.4' fill='#333' />
+<text x='30' y='141' font-size='11' font-weight='normal' text-anchor='start' fill='#666666' font-family='Helvetica,Arial,sans-serif'>chassis 415 x 310 mm</text>
+<rect x='315.25' y='218' width='70' height='14' fill='#90a4ae'/>
+<rect x='385.25' y='154.3' width='3.4' height='141.4' fill='#1565c0'/>
+<text x='376.65' y='146.3' font-size='11' font-weight='normal' text-anchor='middle' fill='#1565c0' font-family='Helvetica,Arial,sans-serif'>plate 202 mm</text>
+<circle cx='170' cy='225' r='4' fill='#222222'/>
+<text x='170' y='247' font-size='11' font-weight='normal' text-anchor='middle' fill='#222222' font-family='Helvetica,Arial,sans-serif'>axle (base_link)</text>
+<circle cx='219' cy='225' r='4' fill='#2e7d32'/>
+<text x='219' y='213' font-size='11' font-weight='normal' text-anchor='middle' fill='#2e7d32' font-family='Helvetica,Arial,sans-serif'>lidar +0.070</text>
+<circle cx='302.65' cy='225' r='4' fill='#c62828'/>
+<text x='302.65' y='247' font-size='11' font-weight='normal' text-anchor='middle' fill='#c62828' font-family='Helvetica,Arial,sans-serif'>port +0.1895</text>
+<polyline points='652.65,225 561.65,67.3834' fill='none' stroke='#e65100' stroke-width='5' stroke-linejoin='round'/>
+<polyline points='652.65,225 561.65,382.617' fill='none' stroke='#e65100' stroke-width='5' stroke-linejoin='round'/>
+<circle cx='652.65' cy='225' r='4' fill='#c62828'/>
+<text x='662.65' y='229' font-size='12' font-weight='normal' text-anchor='start' fill='#c62828' font-family='Helvetica,Arial,sans-serif'>apex</text>
+<text x='555.65' y='59.3834' font-size='11' font-weight='normal' text-anchor='middle' fill='#e65100' font-family='Helvetica,Arial,sans-serif'>wing 260 mm</text>
+<polyline points='302.65,440 652.65,440' fill='none' stroke='#c62828' stroke-width='1.5' stroke-linejoin='round'/>
+<polyline points='302.65,434 302.65,446' fill='none' stroke='#c62828' stroke-width='1.5' stroke-linejoin='round'/>
+<polyline points='652.65,434 652.65,446' fill='none' stroke='#c62828' stroke-width='1.5' stroke-linejoin='round'/>
+<text x='477.65' y='432' font-size='12' font-weight='bold' text-anchor='middle' fill='#c62828' font-family='Helvetica,Arial,sans-serif'>port to apex = 0.500 m (STANDOFF_PORT_TO_APEX)</text>
+<polyline points='219,475 652.65,475' fill='none' stroke='#2e7d32' stroke-width='1.5' stroke-linejoin='round'/>
+<polyline points='219,469 219,481' fill='none' stroke='#2e7d32' stroke-width='1.5' stroke-linejoin='round'/>
+<polyline points='652.65,469 652.65,481' fill='none' stroke='#2e7d32' stroke-width='1.5' stroke-linejoin='round'/>
+<text x='435.825' y='467' font-size='12' font-weight='bold' text-anchor='middle' fill='#2e7d32' font-family='Helvetica,Arial,sans-serif'>lidar to apex = 0.6195 m (what the lidar measures)</text>
+<polyline points='547.65,67.5 547.65,382.5' fill='none' stroke='#e65100' stroke-width='1.5' stroke-linejoin='round'/>
+<text x='541.65' y='229' font-size='11' font-weight='normal' text-anchor='end' fill='#e65100' font-family='Helvetica,Arial,sans-serif'>opening 450 mm</text>
+<text x='450' y='512' font-size='11' font-weight='normal' text-anchor='middle' fill='#666666' font-family='Helvetica,Arial,sans-serif'>All distances in metres from the wheel axle; edit in config/dock_params.yaml. Guide rails and plug are not drawn.</text>
+</svg>
